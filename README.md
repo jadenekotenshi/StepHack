@@ -3,7 +3,7 @@
 A native OPENSTEP 4.2 front end for NetHack and its relatives. It is not a tiles interface: the game still runs
 unmodified in its tty mode, inside a terminal window StepHack provides, and StepHack adds the conveniences around it.
 
-**Status:** runs on OPENSTEP 4.2 (i386 confirmed). All eight games below have been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been.
+**Status:** runs on OPENSTEP 4.2 (i386 confirmed). All eight games below have been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been. JadeHack is new and has not been run on the VM yet.
 
 ## What it does
 
@@ -22,7 +22,7 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
 - **An options window.** *Game > Options...* (Cmd-O) lists the game's options as switches, pop-up menus and fields,
   grouped by topic, and saves them to its options file. It keeps your comments, other directives (`MSGTYPE=`,
   `MENUCOLOR=` ...) and layout, and changes only the option you touched; an option set back to the game's own default is
-  removed from the file. The lists are in `schemas/` (NetHack 3.6.7 and Slash'EM so far) and are compiled in.
+  removed from the file. The lists are in `schemas/` (one per game) and are compiled in.
 - **Scores.** *Game > Scores...* (Cmd-S) shows the latest or the best finished games from the game's `xlogfile`, as a
   table, and the game's own high-score list (`-s` and `-s all`); it is text you can select and copy. Games that keep no
   `xlogfile` show only the high-score list.
@@ -61,7 +61,7 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
   copy or save one.
 - **Curses interface by default.** Where a game has it (every game here but Slash'EM), StepHack adds
   `OPTIONS=windowtype:curses` to an options file that doesn't name an interface, with line graphics (`symset:DECgraphics`,
-  or `cursesgraphics` for SporkHack and UnNetHack) and, if unset, `color`, `guicolor`, `mouse_support`, `perm_invent`,
+  or `cursesgraphics` for SporkHack, JadeHack and UnNetHack) and, if unset, `color`, `guicolor`, `mouse_support`, `perm_invent`,
   `splash_screen` and `popup_dialog`. The window opens at 130 x 32 instead of 80 x 24 and the game runs under the `xterm`
   terminal description. A file that says `windowtype:tty` gets the plain interface; Preferences can turn curses off per game.
   The games must have been built with the curses interface.
@@ -80,10 +80,11 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
 | NetHack 3.4.3 | `/usr/local/bin/nethack343` | `/usr/local/lib/nethack343dir` | `~/.nethack343rc` (see below) |
 | UnNetHack 6.0.17 | `/usr/local/bin/unnethack` | `/usr/local/share/unnethack` | `~/.unnethackrc` (`~/.nethackrc` while that is absent; a new one starts from the game's `unnethackrc.default`) |
 | SporkHack 0.6.5 | `/usr/local/bin/sporkhack` | `/usr/local/lib/sporkhackdir` | `~/.sporkrc` (`~/.nethackrc` while that is absent) |
+| JadeHack 1.0.1 | `/usr/local/bin/jadehack` | `/usr/local/lib/jadehackdir` | `~/.jadehackrc` (`~/.nethackrc` while that is absent) |
 
 These are where the [openstep-pkg](https://github.com/jadenekotenshi/openstep-pkg) packages install them. All three
 locations can be changed in *Preferences*. More variants
-SporkHack, UnNetHack, EvilHack, SpliceHack, Hack'EM and the 3.4.3 package are built on ncurses, so they are run under the
+SporkHack, JadeHack, UnNetHack, EvilHack, SpliceHack, Hack'EM and the 3.4.3 package are built on ncurses, so they are run under the
 stock `xterm` terminal description instead of StepHack's own termcap entry; *Preferences* has a *Terminal* field to change
 that for any game (`stephack` selects StepHack's own entry).
 
