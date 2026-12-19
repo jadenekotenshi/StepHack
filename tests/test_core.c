@@ -246,6 +246,67 @@ static void test_schema(void)
     }
     CHECK(hks_builtin("nosuch") == NULL);
     {
+        /* JadeHack 1.22.2: its additions are listed, the ones that only the AppKit window port reads are not */
+        char *text = hks_builtin("jadehack");
+        HkSchema *js = text ? hks_parse(text) : NULL;
+        static const char *const bools[] = { "invweight", "showdmg", "showdmgbonus", "showweight", "classic_status" };
+        static const char *const texts[] = { "juicename", "slotlocks" };
+        static const char *const appkit[] = { "toolbar", "statusicons", "invusage", "dumpfile" };
+        const HkSchemaItem *t0 = NULL;
+        int b, found;
+
+        free(text);
+        CHECK(js != NULL && strstr(hks_title(js), "1.22.2") != NULL);
+        if (js) {
+            for (b = 0; b < 5; b++) {
+                found = 0;
+                for (i = 0; i < hks_count(js); i++)
+                    if (hks_item(js, i)->kind == HKS_BOOL && strcmp(hks_item(js, i)->name, bools[b]) == 0) {
+                        found = 1;
+                        CHECK(strcmp(hks_item(js, i)->def, strcmp(bools[b], "classic_status") == 0 ? "1" : "0") == 0);
+                    }
+                CHECK(found);
+            }
+            for (b = 0; b < 2; b++) {
+                found = 0;
+                for (i = 0; i < hks_count(js); i++)
+                    if (hks_item(js, i)->kind == HKS_TEXT && strcmp(hks_item(js, i)->name, texts[b]) == 0) found = 1;
+                CHECK(found);
+            }
+            for (b = 0; b < 4; b++)
+                for (i = 0; i < hks_count(js); i++)
+                    CHECK(strcmp(hks_item(js, i)->name, appkit[b]) != 0);
+            for (i = 0; i < hks_count(js); i++)
+                if (hks_item(js, i)->kind == HKS_ENUM && strcmp(hks_item(js, i)->name, "showthac0") == 0) t0 = hks_item(js, i);
+            CHECK(t0 != NULL);
+            if (t0) {
+                /* a three-way option: thac0 is the game's own setting, and every choice goes into the file as written */
+                HkRc *rc = hkrc_parse("OPTIONS=number_pad:1\n", 21);
+                char got[32], *out;
+                size_t len;
+
+                CHECK(strcmp(t0->def, "thac0") == 0 && hks_choice_index(t0, "tohit") == 1 && hks_choice_index(t0, "off") == 2);
+                CHECK(rc != NULL);
+                if (rc) {
+                    hks_effective(rc, t0, got, sizeof(got));
+                    CHECK(strcmp(got, "thac0") == 0);
+                    CHECK(hks_apply(rc, t0, "off", 1) == 0);
+                    hks_effective(rc, t0, got, sizeof(got));
+                    CHECK(strcmp(got, "off") == 0);
+                    out = hkrc_text(rc, &len);
+                    CHECK(out != NULL && strstr(out, "showthac0:off") != NULL && strstr(out, "number_pad:1") != NULL);
+                    free(out);
+                    CHECK(hks_apply(rc, t0, "thac0", 0) == 0);          /* back to the default: the line goes */
+                    out = hkrc_text(rc, &len);
+                    CHECK(out != NULL && strstr(out, "showthac0") == NULL);
+                    free(out);
+                    hkrc_free(rc);
+                }
+            }
+            hks_free(js);
+        }
+    }
+    {
         /* parsing odd input */
         HkSchema *s = hks_parse("game\tx\tX\nbogus\tline\nbool\tfoo\t1\tFoo\nbool\t\t1\tno name\n# c\n\nenum\te\t\tE\t=A|b=B|c");
         char v[16], l[16];

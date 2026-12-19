@@ -11,7 +11,7 @@ static const HkGameDef GAMES[] = {
     { "evilhack",  "EvilHack 0.9.3",  "/usr/local/bin/evilhack",  "/usr/local/lib/evilhackdir",  ".evilhackrc",  NULL,         NULL,                  "evilhack",   "DECgraphics", 1, HK_FAMILY_36, HK_CURSES_SYMSET, 1, "xterm", "sysconf", NULL },
     { "splicehack","SpliceHack 1.2.0","/usr/local/bin/splicehack","/usr/local/lib/splicehackdir",".splicehackrc",NULL,         NULL,                  "splicehack", "DECgraphics", 1, HK_FAMILY_36 | HK_FAMILY_50, HK_CURSES_SYMSET, 1, "xterm", "sysconf", NULL },
     { "hackem",    "Hack'EM 1.3.2",  "/usr/local/bin/hackem",    "/usr/local/lib/hackemdir",    ".hackemrc",    NULL,         NULL,                  "hackem",     "DECgraphics", 1, HK_FAMILY_36, HK_CURSES_SYMSET, 0, "xterm", "sysconf", NULL },
-    { "jadehack",  "JadeHack 1.0.1",  "/usr/local/bin/jadehack",  "/usr/local/lib/jadehackdir",  ".jadehackrc",  ".nethackrc", NULL,                  "jadehack",   "DECgraphics", 0, HK_FAMILY_34 | HK_FAMILY_36, HK_CURSES_GFX, 1, "xterm", NULL, NULL }
+    { "jadehack",  "JadeHack 1.22.2", "/usr/local/bin/jadehack",  "/usr/local/lib/jadehackdir",  ".jadehackrc",  ".nethackrc", NULL,                  "jadehack",   "DECgraphics", 0, HK_FAMILY_34 | HK_FAMILY_36, HK_CURSES_GFX, 1, "xterm", NULL, NULL }
 };
 
 const char *hk_mode_arg(int mode)

@@ -80,7 +80,7 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
 | NetHack 3.4.3 | `/usr/local/bin/nethack343` | `/usr/local/lib/nethack343dir` | `~/.nethack343rc` (see below) |
 | UnNetHack 6.0.17 | `/usr/local/bin/unnethack` | `/usr/local/share/unnethack` | `~/.unnethackrc` (`~/.nethackrc` while that is absent; a new one starts from the game's `unnethackrc.default`) |
 | SporkHack 0.6.5 | `/usr/local/bin/sporkhack` | `/usr/local/lib/sporkhackdir` | `~/.sporkrc` (`~/.nethackrc` while that is absent) |
-| JadeHack 1.0.1 | `/usr/local/bin/jadehack` | `/usr/local/lib/jadehackdir` | `~/.jadehackrc` (`~/.nethackrc` while that is absent) |
+| JadeHack 1.22.2 | `/usr/local/bin/jadehack` | `/usr/local/lib/jadehackdir` | `~/.jadehackrc` (`~/.nethackrc` while that is absent) |
 
 These are where the [openstep-pkg](https://github.com/jadenekotenshi/openstep-pkg) packages install them. All three
 locations can be changed in *Preferences*. More variants
