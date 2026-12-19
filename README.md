@@ -3,7 +3,7 @@
 A native OPENSTEP 4.2 front end for NetHack and its relatives. It is not a tiles interface: the game still runs
 unmodified in its tty mode, inside a terminal window StepHack provides, and StepHack adds the conveniences around it.
 
-**Status:** runs on OPENSTEP 4.2 (i386 confirmed). All eight games below have been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been.
+**Status:** runs on OPENSTEP 4.2 (i386 confirmed). All ten games below have been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been.
 
 ## What it does
 
