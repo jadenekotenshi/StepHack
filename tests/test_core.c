@@ -673,6 +673,21 @@ static void test_games(void)
         CHECK(strcmp(sp->rcname, ".jadehackrc") == 0 && sp->rcname_alt && strcmp(sp->rcname_alt, ".nethackrc") == 0 && strcmp(sp->schema, "jadehack") == 0);
         CHECK(sp->curses == HK_CURSES_GFX && sp->curses_default && strcmp(sp->term, "xterm") == 0 && sp->sysconf == NULL && sp->rc_env == NULL);
         CHECK((sp->family & HK_FAMILY_34) && (sp->family & HK_FAMILY_36) && !(sp->family & HK_FAMILY_50) && !sp->verified);
+        /* JadeHack has an AppKit window of its own, which belongs outside StepHack: it is always told the terminal interface */
+        CHECK(sp->window_arg);
+        CHECK(!hk_game_by_id("sporkhack")->window_arg && !hk_game_by_id("nethack")->window_arg && !hk_game_by_id("nethack343")->window_arg);
+        CHECK(hk_window_arg(sp, 1) && strcmp(hk_window_arg(sp, 1), "-wcurses") == 0);
+        CHECK(hk_window_arg(sp, 0) && strcmp(hk_window_arg(sp, 0), "-wtty") == 0);
+        CHECK(hk_window_arg(hk_game_by_id("sporkhack"), 1) == NULL && hk_window_arg(hk_game_by_id("slashem"), 0) == NULL && hk_window_arg(NULL, 1) == NULL);
+        CHECK(hk_use_curses(sp, NULL, 1) && !hk_use_curses(sp, NULL, 0) && hk_use_curses(sp, "", 1));     /* the file says nothing: Preferences */
+        CHECK(!hk_use_curses(sp, "tty", 1) && !hk_use_curses(sp, "TTY", 1));                              /* the file asks for the plain terminal */
+        CHECK(hk_use_curses(sp, "curses", 0) && hk_use_curses(sp, "Curses", 0));
+        CHECK(hk_use_curses(sp, "appkit", 1) && !hk_use_curses(sp, "appkit", 0));                         /* never the AppKit window, here */
+        CHECK(hk_use_curses(sp, "cursesx", 1) && !hk_use_curses(sp, "cursesx", 0));            /* not a name it knows: Preferences */
+        sp = hk_game_by_id("sporkhack");                                           /* a game without -w: the file decides, as before */
+        CHECK(hk_use_curses(sp, NULL, 1) && !hk_use_curses(sp, NULL, 0) && hk_use_curses(sp, "curses", 0));
+        CHECK(!hk_use_curses(sp, "tty", 1) && !hk_use_curses(sp, "appkit", 1));
+        CHECK(!hk_use_curses(hk_game_by_id("slashem"), NULL, 1) && !hk_use_curses(hk_game_by_id("slashem"), "curses", 1) && !hk_use_curses(NULL, "curses", 1));
         sp = hk_game_by_id("splicehack");
         CHECK(sp != NULL && strcmp(sp->launcher, "/usr/local/bin/splicehack") == 0 && strcmp(sp->hackdir, "/usr/local/lib/splicehackdir") == 0);
         CHECK(strcmp(sp->rcname, ".splicehackrc") == 0 && sp->curses == HK_CURSES_SYMSET && (sp->family & HK_FAMILY_50) && sp->verified);

@@ -401,7 +401,8 @@ int hk_reap_child(int pid, int *status_out)
     NSString *hackdir = [GameConfig hackdirForGame:game];
     NSString *term;
     NSFileManager *fm = [NSFileManager defaultManager];
-    char *launcherC, **env, *argv[3];
+    char *launcherC, **env, *argv[4];
+    int nargs = 1;
 
     if (![GameConfig isInstalled:game]) {
         if (why) *why = [NSString stringWithFormat:@"%s is not installed where Preferences says it is (%@). "
@@ -417,8 +418,11 @@ int hk_reap_child(int pid, int *status_out)
     /* Everything the child needs is prepared before fork(): no Objective-C after it. */
     launcherC = hk_copy_c(UI_CPATH(launcher));
     argv[0] = launcherC;
-    argv[1] = hk_mode_arg(playMode) ? hk_copy_c(hk_mode_arg(playMode)) : (char *)0;     /* -D or -X; the launcher passes it on */
-    argv[2] = (char *)0;
+    /* A game with interfaces StepHack cannot show (JadeHack's AppKit window) is told which of the two terminal ones to use, over
+     * anything in its options file; the launcher passes the arguments on. */
+    if (hk_window_arg(game, usesCurses != 0)) argv[nargs++] = hk_copy_c(hk_window_arg(game, usesCurses != 0));
+    if (hk_mode_arg(playMode)) argv[nargs++] = hk_copy_c(hk_mode_arg(playMode));        /* -D or -X */
+    argv[nargs] = (char *)0;
     /* A game that reads its options file's name from the environment (3.4.3's NETHACKOPTIONS=/path) is given its own file, so that
      * it does not share ~/.nethackrc with versions whose options it does not understand. */
     env = hk_game_environ_with(UI_CPATH(hackdir), term ? UI_CPATH(term) : NULL, game->rc_env,

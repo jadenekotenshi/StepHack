@@ -243,9 +243,14 @@ static int add_bool_default(HkRc *rc, const char *name)
         if (hkrc_set_value(rc, "number_pad", "1") == 0) { pad = 1; changed = 1; }
     }
 
-    /* The interface: what the file says if it names one, else curses when that is wanted and the game has it. */
-    if (hkrc_find(rc, "windowtype", &v) == HKRC_VALUE && v) {
-        isCurses = (strcmp(v, "curses") == 0 || strcmp(v, "Curses") == 0);
+    /* The interface: what the file says if it names one, else curses when that is wanted and the game has it.  A game that takes -w
+     * (JadeHack, which also has an AppKit window of its own) is told the interface on its command line, so its file is left as it
+     * is: "windowtype:tty" asks for the plain terminal, anything else (nothing, "curses", "appkit") for curses unless Preferences
+     * says otherwise. */
+    if (g->window_arg) {
+        isCurses = hk_use_curses(g, (hkrc_find(rc, "windowtype", &v) == HKRC_VALUE) ? v : NULL, [self useCursesForGame:g]);
+    } else if (hkrc_find(rc, "windowtype", &v) == HKRC_VALUE && v) {
+        isCurses = hk_use_curses(g, v, 0);
     } else if ([self useCursesForGame:g]) {
         if (hkrc_set_value(rc, "windowtype", "curses") == 0) { isCurses = 1; changed = 1; }
     }
@@ -283,7 +288,7 @@ static int add_bool_default(HkRc *rc, const char *name)
             if (![out writeToFile:path atomically:YES]) {
                 SSTrace("could not write %s", UI_CPATH(path));
                 if (!(found == HKRC_VALUE || found == HKRC_BOOL)) pad = 0;       /* the file stays as it was */
-                isCurses = 0;
+                if (!g->window_arg) isCurses = 0;       /* curses was to be asked for in the file; a game told on its command line does not need it */
             }
         }
     }

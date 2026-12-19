@@ -65,6 +65,11 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
   `splash_screen` and `popup_dialog`. The window opens at 130 x 32 instead of 80 x 24 and the game runs under the `xterm`
   terminal description. A file that says `windowtype:tty` gets the plain interface; Preferences can turn curses off per game.
   The games must have been built with the curses interface.
+  JadeHack is the exception to the options-file rule: it has an AppKit window port of its own, so StepHack always names the
+  terminal interface on its command line (`-wcurses`, or `-wtty` if the file says `windowtype:tty` or Preferences has curses
+  off), which wins over anything in the options file, and leaves `windowtype` in `~/.jadehackrc` alone. A `windowtype:appkit`
+  there does not start the AppKit window inside StepHack. That window is started on its own, from a shell (`jadehack -w appkit`)
+  or from the Workspace Manager by running `JadeHack.app`.
 - **Line drawing.** Walls drawn with `DECgraphics` are painted as real lines, whatever font you use.
 
 ## Games

@@ -34,12 +34,24 @@ typedef struct {
     const char *term;           /* TERM for a game built on ncurses/terminfo, which cannot use the stephack termcap entry; NULL: use it */
     const char *sysconf;        /* the system configuration file in the data directory ("sysconf"), or NULL if the game has none */
     const char *rc_env;         /* an environment variable the game reads the NAME of its options file from (3.4.3: NETHACKOPTIONS=/path), or NULL; set to the options file path so that the game has a file of its own */
+    int         window_arg;     /* 1: the game takes -w<interface> on its command line, over what its options file says, and has interfaces of its own that
+                                 * StepHack cannot show (JadeHack's AppKit window): StepHack names the terminal interface itself, with -wcurses or -wtty,
+                                 * and leaves windowtype in the options file alone */
 } HkGameDef;
 
 /* How a game is started: normally, in wizard (debug) mode, or in explore (non-scoring) mode.  The mode is the game's -D or -X. */
 enum { HK_MODE_NORMAL = 0, HK_MODE_WIZARD = 1, HK_MODE_EXPLORE = 2, HK_MODES };
 const char       *hk_mode_arg(int mode);        /* "-D", "-X", or NULL for a normal game */
 const char       *hk_mode_name(int mode);       /* "wizard mode", "explore mode", or "" */
+
+/* Whether a game runs with its curses interface in StepHack's terminal.  windowtype is what the options file says (NULL or empty:
+ * nothing); preferred is the choice in Preferences, else the game's default.  A game without a curses interface never does.  A file
+ * that says "curses" or "tty" decides, whatever the case.  Any other name: a game that takes -w (window_arg) uses the preferred
+ * interface, for a name such as "appkit" is not one a terminal can show; any other game takes it for a plain terminal. */
+int               hk_use_curses(const HkGameDef *g, const char *windowtype, int preferred);
+/* The command-line option that picks the interface for a game with window_arg: "-wcurses" or "-wtty" (curses: 1 or 0); NULL for any
+ * other game, which is told by its options file instead. */
+const char       *hk_window_arg(const HkGameDef *g, int curses);
 
 int               hk_game_count(void);
 const HkGameDef  *hk_game(int index);                 /* NULL if out of range */
