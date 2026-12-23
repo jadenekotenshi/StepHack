@@ -3,7 +3,7 @@
 A native OPENSTEP 4.2 front end for NetHack and its relatives. It is not a tiles interface: the game still runs
 unmodified in its tty mode, inside a terminal window StepHack provides, and StepHack adds the conveniences around it.
 
-**Status:** runs on OPENSTEP 4.2 (i386 confirmed). All ten games below have been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been.
+**Status:** runs on OPENSTEP 4.2 (i386 confirmed). Every game below except dNetHack has been started and played from it; a new game added to the table is marked "(untested)" in the New Game menu until it has been. dNetHack is new and has not been run on the VM yet.
 
 ## What it does
 
@@ -61,7 +61,7 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
   copy or save one.
 - **Curses interface by default.** Where a game has it (every game here but Slash'EM), StepHack adds
   `OPTIONS=windowtype:curses` to an options file that doesn't name an interface, with line graphics (`symset:DECgraphics`,
-  or `cursesgraphics` for SporkHack, JadeHack and UnNetHack) and, if unset, `color`, `guicolor`, `mouse_support`, `perm_invent`,
+  or `cursesgraphics` for SporkHack, JadeHack, dNetHack and UnNetHack) and, if unset, `color`, `guicolor`, `mouse_support`, `perm_invent`,
   `splash_screen` and `popup_dialog`. The window opens at 130 x 32 instead of 80 x 24 and the game runs under the `xterm`
   terminal description. A file that says `windowtype:tty` gets the plain interface; Preferences can turn curses off per game.
   The games must have been built with the curses interface.
@@ -85,11 +85,12 @@ unmodified in its tty mode, inside a terminal window StepHack provides, and Step
 | NetHack 3.4.3 | `/usr/local/bin/nethack343` | `/usr/local/lib/nethack343dir` | `~/.nethack343rc` (see below) |
 | UnNetHack 6.0.17 | `/usr/local/bin/unnethack` | `/usr/local/share/unnethack` | `~/.unnethackrc` (`~/.nethackrc` while that is absent; a new one starts from the game's `unnethackrc.default`) |
 | SporkHack 0.6.5 | `/usr/local/bin/sporkhack` | `/usr/local/lib/sporkhackdir` | `~/.sporkrc` (`~/.nethackrc` while that is absent) |
+| dNetHack 3.26.0 | `/usr/local/bin/dnethack` | `/usr/local/lib/dnethackdir` | `~/.dnethackrc` |
 | JadeHack 1.22.2 | `/usr/local/bin/jadehack` | `/usr/local/lib/jadehackdir` | `~/.jadehackrc` (`~/.nethackrc` while that is absent) |
 
 These are where the [openstep-pkg](https://github.com/jadenekotenshi/openstep-pkg) packages install them. All three
 locations can be changed in *Preferences*. More variants
-SporkHack, JadeHack, UnNetHack, EvilHack, SpliceHack, Hack'EM and the 3.4.3 package are built on ncurses, so they are run under the
+SporkHack, JadeHack, dNetHack, UnNetHack, EvilHack, SpliceHack, Hack'EM and the 3.4.3 package are built on ncurses, so they are run under the
 stock `xterm` terminal description instead of StepHack's own termcap entry; *Preferences* has a *Terminal* field to change
 that for any game (`stephack` selects StepHack's own entry).
 
